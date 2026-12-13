@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combustion rig with a swirler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#14201c,#e9f1ee);--mute:light-dark(#55635e,#a8b7b1);--green:#0b5a3c;--pale:light-dark(#eef5f1,#13231d);--line:light-dark(#d6e3dc,#26392f);--org:#e8590c;--card:light-dark(#ffffff,#15211c);--link:light-dark(#0b5a3c,#7fd3a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.5px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block;height:auto}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Bahnschrift","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,4.9vw,60px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:26px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:radial-gradient(75% 95% at 68% 52%,#02120d 0,#053021 45%,#0b5a3c 100%);color:#fff;padding-block:clamp(18px,2.4vw,34px)}
+.top .in{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.3fr);gap:clamp(14px,2.4vw,32px);align-items:center;max-width:1360px}
+.top small{display:block;font-size:16.5px;opacity:.88;line-height:1.45}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:20px}.brand img{flex:none;width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 6px 18px rgba(0,0,0,.35)}
+.top p{font-size:19.5px;opacity:.95;margin-top:16px}
+.rig{position:relative;overflow:hidden;height:clamp(320px,44vw,590px)}
+.rig canvas{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 84%,transparent);width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s}.rig canvas:active{cursor:grabbing}.rig canvas:focus-visible{outline:2px solid #ffb27d;outline-offset:-2px;border-radius:8px}
+.rig>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}.rig.still~.ctl #bOpen{display:none}.rig.live canvas{opacity:1}.rig.live>img{opacity:0}
+.tag{position:absolute;left:0;top:0;pointer-events:none;font-size:16.5px;font-weight:600;color:#fff;white-space:nowrap;transition:opacity .3s;opacity:0}
+.tag::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #04231acc}
+.tag{padding:0 0 0 12px;line-height:1;margin-top:-1px;text-shadow:0 1px 5px #000,0 0 2px #000}.tag::before{top:2px}.tag.f{padding:0 12px 0 0}.tag.f::before{left:auto;right:-5px}
+.hint{position:absolute;right:8px;top:8px;font-size:15.5px;background:#02120db8;border-radius:6px;padding:5px 10px;pointer-events:none;transition:opacity .4s}.rig.used .hint,.rig.still .hint{opacity:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.seg button,#home{font:600 17.5px/1 Inter,"Segoe UI",sans-serif;min-height:48px;padding:0 18px;border-radius:6px;cursor:pointer}
+.ctl button{background:#ffffff14;color:#fff;border:1.5px solid #ffffff59}.ctl button:hover{background:#ffffff29}
+.ctl button[aria-pressed]::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;background:#ffffff40}
+#bAir[aria-pressed=true]{background:#1d4fc4;border-color:#79a6ff}#bFuel[aria-pressed=true]{background:#a3560c;border-color:#ffb766}#bSpark[aria-pressed=true]{background:#c9440a;border-color:#ff9d6b}.ctl button[aria-pressed=true]::before{background:#fff}
+.ctl button:focus-visible,.seg button:focus-visible,#home:focus-visible,.dot:focus-visible,[data-zoom]:focus-visible,#probe:focus-visible{outline:3px solid #ff9d6b;outline-offset:2px}
+.ctl .alt{margin-left:auto}.top #say{min-height:3.1em;margin:12px 0 0;font-size:18.5px;max-width:none}.top .src{font-size:15.5px;opacity:.78;margin:0;max-width:none;line-height:1.45}
+figure{margin:0}.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:start}
+figcaption{font-size:16.5px;color:var(--mute);margin-top:8px}
+.nav{background:var(--bg);border-bottom:1px solid var(--line);padding-block:6px;z-index:5}@media(min-width:900px){.nav{position:sticky;top:0}html{scroll-padding-top:66px}}
+.nav .in{display:flex;gap:8px;overflow-x:auto}
+.nav a{flex:none;font-size:17.5px;font-weight:600;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:6px}
+.nav a.on{color:var(--link);box-shadow:inset 0 -3px var(--org);border-radius:6px 6px 0 0}.nav a:hover,.nav a:focus-visible{background:var(--pale);outline:none}
+.nums{display:grid;grid-template-columns:.75fr 1.25fr .9fr 1fr .85fr;gap:20px}
+.nums div{border-top:4px solid var(--org);padding-top:10px}
+.nums b{display:block;white-space:nowrap;font:700 clamp(27px,2.75vw,37px)/1.05 "Barlow Semi Condensed","Bahnschrift",sans-serif}
+.nums span{font-size:16.5px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.mid{align-items:center}
+.pale{background:var(--pale)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.steps div{cursor:pointer;transition:border-color .2s,box-shadow .2s}.steps div.on{border-color:var(--org);box-shadow:0 0 0 1px var(--org)}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font-weight:600;margin-bottom:8px}
+.bars div{display:grid;grid-template-columns:9.6em minmax(0,1fr) 5.4em;gap:10px;align-items:center;margin:9px 0;font-size:17.5px}
+.bars s{display:block;height:26px;border-radius:0 3px 3px 0;background:var(--org);text-decoration:none}
+.bars s.v{background:#2a9d68}
+.bars em{font-style:normal;font-weight:600;text-align:end}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.trio>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.trio b{white-space:nowrap;font:700 clamp(27px,2.6vw,34px)/1 "Barlow Semi Condensed","Bahnschrift",sans-serif;color:var(--org)}
+.white{background:#fff;border-radius:6px;padding:6px}
+ul{margin:0 0 12px;padding-left:1.2em}li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17.5px;background:var(--card)}
+th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:16.5px}
+.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pugh div{display:grid;grid-template-columns:10.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:17.5px}
+.pugh s{display:block;height:20px;border-radius:0 3px 3px 0;text-decoration:none}
+.pugh b{text-align:end}
+.phase{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 16px;margin:0}
+.phase dt{font-weight:600;padding:10px 0;border-top:1px solid var(--line)}
+.phase dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:.75fr .75fr 1.25fr 1.25fr .75fr;gap:18px}
+.facts div{border-top:4px solid var(--org);padding-top:10px}
+.facts b{display:block;white-space:nowrap;font:700 clamp(25px,2.6vw,34px)/1.05 "Barlow Semi Condensed","Bahnschrift",sans-serif}
+.facts span{font-size:16.5px;color:var(--mute)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.team div{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--card);display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;align-items:center}
+.team img{grid-row:span 3;width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
+.team .sup img{border-color:var(--org)}
+.team b{font-size:20.5px;line-height:1.2}
+.team span{color:var(--mute);font-size:16.5px;line-height:1.35}
+.team a{justify-self:start;font-size:16.5px;font-weight:600;color:var(--link);padding:6px 12px;border:1px solid var(--line);border-radius:6px;text-decoration:none;min-height:42px;display:inline-flex;align-items:center}
+.team a:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+.foot{background:var(--green);color:#d9ebe2;font-size:16.5px}
+.foot .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.pic{position:relative}.dot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--green);color:#fff;font:700 20px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0006;padding:0}.dot::after{content:"";position:absolute;inset:-8px}.dot[aria-pressed=true]{background:var(--org);scale:1.18}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,22px)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.seg button,#home{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.sl{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.sl output{font:700 36px/1 "Barlow Semi Condensed","Bahnschrift",sans-serif;color:var(--org)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--org);cursor:pointer;touch-action:pan-y}
+#bars s{transition:width .18s}#bars div>span:nth-child(2){position:relative;display:block}#bars .lim::after{content:"";position:absolute;left:59.46%;top:-5px;bottom:-5px;border-left:2px dashed #c0261a}
+#verdict{font-weight:600;margin:12px 0 0;min-height:3.2em}#verdict.bad{color:light-dark(#b42318,#ff9b8f)}#verdict.good{color:light-dark(#0b6b45,#7fd3a8)}
+#probe{position:relative;background:#fff;border-radius:6px;cursor:crosshair;touch-action:pan-y;overflow:visible}#probe img{border-radius:6px;pointer-events:none;width:100%;min-height:110px;object-fit:fill}
+#pin{position:absolute;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #14201c,inset 0 0 0 1px #14201c;transform:translate(-50%,-50%);pointer-events:none}
+#tip{position:absolute;top:-46px;transform:translateX(-50%);background:#14201c;color:#fff;font-weight:700;font-size:19.5px;border-radius:6px;padding:4px 10px;white-space:nowrap;pointer-events:none}#tip[data-side=l]{transform:translateX(-92%)}#tip[data-side=r]{transform:translateX(-8%)}
+#read{font-size:20.5px;font-weight:600;margin:12px 0 4px;min-height:1.6em}
+.key{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:16.5px;margin-top:8px;color:var(--mute)}.key i{height:12px;border-radius:2px;background:linear-gradient(90deg,#0206fd,#3259f6,#3b9efc,#1bd7c9,#49f881,#a1fc3f,#e0dd38,#fca730,#f25f12,#d82a05,#c20700)}.key i.b{background:linear-gradient(90deg,#0000e6 11.1%,#008be6 0 22.2%,#00dcdc 0 33.3%,#01e596 0 44.4%,#00e600 0 55.5%,#96d700 0 66.6%,#e0e101 0 77.7%,#ec8701 0 88.8%,#e60000 0)}
+.sq{max-width:470px}.two>.sq{justify-self:center;width:100%}
+.white .key{color:#4f5d58;padding:0 4px}.white figcaption{color:#4f5d58;padding:0 4px 4px}
+[data-zoom]{cursor:zoom-in}#big{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;margin:auto;color:#fff;cursor:zoom-out}#big::backdrop{background:#02120deb}#big img{max-width:96vw;max-height:84vh;width:auto;margin:auto;background:#fff;border-radius:8px}#big p{margin:10px auto 0;text-align:center;font-size:18.5px}
+@media(max-width:860px){.ctl .alt{margin-left:0}.rig{height:78vw;max-height:520px;margin-inline:-12px}.tag{font-size:15.5px}.steps{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:-4px;padding-inline:4px}.steps div{flex:0 0 82%;scroll-snap-align:center}.dot{width:26px;height:26px;font-size:15.5px;border-width:2px}
+.top .in,.two{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.trio,.team{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body{font-size:18px}.phase{grid-template-columns:minmax(0,1fr)}.phase dd{border-top:0;padding-top:0}.bars div{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:17px;margin:14px 0}.bars div>span:nth-child(2){grid-row:2;grid-column:1/3}.pugh div{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:17px}.pugh s{grid-row:2;grid-column:1/3}.team{grid-template-columns:minmax(0,1fr)}
+table{font-size:16.5px}th,td{padding:9px 8px}.pan{overflow-x:auto;margin-inline:-5vw;padding-inline:5vw;scroll-snap-type:none}.pan .pic{width:760px;max-width:none}.ctl button{padding:0 15px;font-size:17px}}
+.ph{display:none}@media(max-width:600px){.ph{display:inline}.tag{font-size:14.5px}}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;font-size:17px}.lgd span::before{content:"";display:inline-block;width:26px;height:6px;border-radius:2px;background:var(--c);margin-right:8px;vertical-align:4px}
+#big{overflow:auto}#big img{min-width:min(900px,200vw)}@media(min-width:900px){#big img{min-width:0}}
+
+html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .nums b,html[lang=ar] .trio b,html[lang=ar] .facts b{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.28}html[lang=ar] h1{font-size:clamp(34px,4.2vw,52px)}html[lang=ar] body{line-height:1.8}
+.nav .in,#names{scrollbar-width:none}.nav .in::-webkit-scrollbar,#names::-webkit-scrollbar{display:none}#lang{position:absolute;inset-inline-end:max(5vw,16px);top:14px;z-index:4;font:600 17px/1 "IBM Plex Sans Arabic",Inter,"Segoe UI",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #ffffff73;background:#02120d8c;color:#fff;cursor:pointer}.top{position:relative}#lang:focus-visible{outline:3px solid #ff9d6b;outline-offset:2px}
+.rig .tag,.rig .hint,#stage .tag{direction:ltr}html[lang=ar] .tag{font-family:"IBM Plex Sans Arabic","Segoe UI",sans-serif}bdi,.nums b,.trio b,.facts b,.bars em,.sl output,#tip{direction:ltr;unicode-bidi:isolate}html[dir=rtl] td,html[dir=rtl] th{text-align:right}html[dir=rtl] .n{text-align:left}.ctl button[aria-pressed]::before{margin-right:0;margin-inline-end:9px}
+#trip{position:relative;color:#fff;background:#04261a}#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(80% 90% at 62% 50%,#063324 0,#042418 45%,#02120d 100%)}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}#stage.live canvas{opacity:1}#stage .tag{background:#02120dcc;border-radius:13px;padding:4px 11px 4px 20px;margin-top:-13px;text-shadow:none;font-size:16px;line-height:18px;margin-left:-11px}#stage .tag::before{left:6px;top:8px}#stage .tag.f{padding:4px 20px 4px 11px;margin-left:11px}#stage .tag.f::before{left:auto;right:6px}.still #stage::before{content:"";position:absolute;inset:8% 4%;background:url(section.jpg) center/contain no-repeat;opacity:.9}
+#stops{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none;padding-inline:max(5vw,16px)}.stop{min-height:100vh;min-height:100svh;display:flex;align-items:center}.stop>div{pointer-events:auto;width:min(430px,100%);background:#02120dd9;border:1px solid #ffffff2e;border-radius:14px;padding:22px 24px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.stop h3{font-size:clamp(28px,2.9vw,38px);margin-bottom:8px}.stop p{font-size:19px;margin:0}.stop:first-child h2{font-size:clamp(32px,3.6vw,46px)}
+#dots{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);display:grid;gap:2px;z-index:3}#dots button{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}#dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffffff59}#dots [aria-current=true]::before{background:#ff8a4a;scale:1.5}#dots button:focus-visible{outline:2px solid #ff9d6b}
+#tools{display:grid;gap:12px;margin-top:14px}#tools .row,.row{display:flex;flex-wrap:wrap;gap:8px}#trip button.b{font-family:inherit;font-weight:600;font-size:16.5px;line-height:1;min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1.5px solid #ffffff59;background:#ffffff14;color:#fff;cursor:pointer}#trip button.b:hover{background:#ffffff2b}#trip button[aria-pressed=true]{background:#c9440a;border-color:#ff9d6b}#trip button:focus-visible{outline:3px solid #ff9d6b;outline-offset:2px}
+#part{min-height:8.2em;border-inline-start:4px solid #ff8a4a;padding-inline-start:14px;font-size:17.5px;line-height:1.5}#part b{display:block;font-size:23px}#part i{font-style:normal;color:#ffd0ad}#part p{font-size:17.5px;margin-top:4px}#names{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-inline:-24px;padding-inline:24px}#names button{flex:none;font-family:inherit;font-weight:600;font-size:16px;line-height:1;min-height:42px;padding:0 13px;border-radius:21px;border:1.5px solid #ffffff4d;background:none;color:#fff;cursor:pointer}
+#trip[data-at="9"] .stop:last-child{pointer-events:none}.sl2{display:flex;justify-content:space-between;font-weight:600}
+#fields,#cuts{margin:0 0 14px}.seg button{font-size:17px}.fpic{position:relative;background:#fff;border-radius:8px;cursor:crosshair;touch-action:pan-y}.fpic img{width:100%;min-height:130px;object-fit:fill;border-radius:8px;pointer-events:none}.fpic canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#mark{position:absolute;top:-6px;bottom:-6px;width:0;border-left:3px dashed #14201c;pointer-events:none;transition:left .3s}#mark::after{content:"";position:absolute;left:-8px;top:-7px;border:7px solid transparent;border-top-color:#14201c}
+#read{direction:inherit}.x{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center;margin-top:22px}.x img{width:100%;border-radius:8px;background:#fff;padding:6px}#xtxt{font-size:20px;font-weight:600}
+.chal{background:linear-gradient(160deg,#0b5a3c,#063a28);color:#fff}#game{max-width:820px;margin:0 auto;min-height:430px;background:#ffffff12;border:1px solid #ffffff38;border-radius:18px;padding:clamp(20px,4vw,40px)}#game h3{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px}#game p{font-size:19px}#game .round{color:#ffc39b;font-weight:600;margin-bottom:4px}#game button{font-family:inherit;font-weight:600;font-size:18px;line-height:1.25;min-height:52px;padding:10px 20px;border-radius:10px;border:1.5px solid #ffffff80;background:#ffffff1c;color:#fff;cursor:pointer;text-align:start}#game button:hover:not(:disabled){background:#ffffff33}#game button:disabled{opacity:.45;cursor:default}#game button.go{background:#e8590c;border-color:#ff9d6b;margin-top:16px}#game button:focus-visible{outline:3px solid #ffd0ad;outline-offset:2px}
+#game .seq{display:flex;flex-wrap:wrap;gap:8px 14px;padding:0;margin:16px 0 0;list-style:none;counter-reset:n}#game .seq li{counter-increment:n;background:#ffffff24;border-radius:8px;padding:8px 14px;font-weight:600}#game .seq li::before{content:counter(n) ". "}#game p.good,#game p.bad{font-weight:600;border-radius:10px;padding:12px 16px;margin:16px 0 0;max-width:none}#game p.good{background:#1f8f5d}#game p.bad{background:#a63a12}#game .sl{font-size:20px}#game .sl output{color:#ffc39b}
+.lic{background:#fff;color:#14201c;border-radius:14px;padding:26px 28px;border-top:12px solid #e8590c;max-width:460px;box-shadow:0 14px 40px #0006}.lic .round{color:#0b5a3c!important;font-size:22px!important}.lic input{width:100%;font:700 26px/1.2 "Barlow Semi Condensed","IBM Plex Sans Arabic",Bahnschrift,sans-serif;border:0;border-bottom:2px solid #b9c9c1;padding:8px 0;background:none;color:inherit}.lic input:focus{outline:none;border-color:#e8590c}.lic b{display:block;font:700 64px/1.1 "Barlow Semi Condensed",Bahnschrift,sans-serif;color:#e8590c;margin:12px 0 2px;direction:ltr}html[dir=rtl] .lic b{text-align:right}.lic small{color:#4f5d58;font-size:15.5px}
+.built{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:8px}.built figure{position:relative}.built .ph2{position:relative;border-radius:10px;overflow:hidden}.built .ph2 img{width:100%;height:clamp(230px,33vw,430px);object-fit:cover}.pn{position:absolute;transform:translate(-50%,-50%);background:#fffffff2;color:#14201c;border-radius:6px;padding:3px 10px;font-size:15.5px;font-weight:600;line-height:1.3;white-space:nowrap;box-shadow:0 1px 5px #0007}.built h3{margin-top:14px}
+#anat{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#0b1210}#anat iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#closeanat{position:absolute;z-index:2;inset-inline-end:12px;bottom:12px;font-family:inherit;font-weight:600;font-size:17px;line-height:1;min-height:46px;padding:0 20px;border-radius:23px;border:2px solid #fff;background:#c9440a;color:#fff;cursor:pointer}.big{font-family:inherit;font-weight:600;font-size:18px;line-height:1.2;min-height:52px;padding:0 24px;border-radius:10px;border:0;background:#c9440a;color:#fff;cursor:pointer}.big:focus-visible,#closeanat:focus-visible{outline:3px solid #ff9d6b;outline-offset:2px}
+@media(max-width:860px){.brand{padding-inline-end:104px}#lang{top:20px}}@media(max-width:900px){.stop{align-items:flex-end;padding-bottom:22px}.stop>div{width:100%;padding:16px 18px}.stop p{font-size:17.5px}#dots{display:none}#names{margin-inline:-18px;padding-inline:18px}#part{min-height:7em}.built,.x{grid-template-columns:minmax(0,1fr)}.pn{font-size:13px;padding:2px 7px}#game{min-height:520px}.stop:last-child>div{background:#02120dee}}
+@media(max-width:600px){.pn{font-size:11px;padding:1px 5px}.stop:last-child>div>p{display:none}.stop:last-child h3{font-size:24px}#part{min-height:6.4em;font-size:16px}#part p{font-size:16px}#part b{font-size:20px}.x{grid-template-columns:minmax(0,1fr)}.x img{max-width:280px;margin:auto}.fpic img{min-height:150px}}
+</style>
+</head>
+<body>
+<header class="band top"><button id="lang" lang="ar">العربية</button><div class="in">
+ <div>
+  <div class="brand"><img src="dept_logo.png" alt="Logo of the Department of Aerospace Engineering" width="256" height="256"><small>King Abdulaziz University · Faculty of Engineering · Department of Aerospace Engineering · AE 499 Senior Project · Fall 2026</small></div>
+  <h1>Designing a combustion chamber with a swirler</h1>
+  <p>Compressed air enters, our swirler makes it spin, and the fuel burns inside a Hastelloy liner. Windows on both sides let students watch and measure the flame, and the swirler is a cartridge, so the next team can test a new one without touching the chamber.</p>
+ </div>
+ <div>
+  <div class="rig" id="rig3d"><img src="hero3d.webp" alt="The swirler cut open: blue lines show the spinning air, and the flame burns right behind it in the chamber"><span class="hint">Drag to turn</span></div>
+  <div class="ctl"><button id="bAir" aria-pressed="true">Air</button><button id="bFuel" aria-pressed="true">Fuel</button><button id="bSpark" aria-pressed="true">Spark</button><button id="bCold" class="alt">Start from cold</button><button id="bOpen">Close the swirler</button></div>
+  <p id="say" aria-live="polite">Running: air, fuel and flame are on. Press Start from cold to light it yourself.</p>
+  <p class="src">3D model from our CAD. The flow lines are a simplified drawing; the flame takes its colours from our Ansys Fluent temperatures.</p>
+ </div>
+</div></header>
+
+<nav class="nav" aria-label="Sections"><div class="in">
+ <a href="#trip">Journey of the air</a><a href="#flame">Inside the flame</a><a href="#challenge">Challenge</a><a href="#swirler">Swirler</a><a href="#analysis">Analysis</a><a href="#built">Model and supercomputer</a><a href="#safety">Safety</a><a href="#facts">Project facts</a><a href="#team">Team</a>
+</div></nav>
+
+<section class="band"><div class="in nums">
+ <div><b>8 bar</b><span>absolute operating pressure; 9 bar design</span></div>
+ <div><b>3.41 × 10⁻² kg/s</b><span>air from the 7.5 kW compressor at pressure ratio 5</span></div>
+ <div><b>≈ 100 kW</b><span>chemical heat release at 5 bar</span></div>
+ <div><b>1210.92 K</b><span>liner hot face with 0.20 kg/s of cooling air</span></div>
+ <div><b>&gt; 99.99 %</b><span>of the fuel burned in the Ansys Fluent flame</span></div>
+</div></section>
+
+<section id="trip" data-at="0"><div id="stage"><div id="dots"></div></div>
+<div id="stops">
+<div class="stop"><div><h2>Follow the air through our rig</h2><p>This is the rig we designed. It is about 1.9 metres long. Scroll down to go through it with the air.</p></div></div>
+<div class="stop"><div><h3>Cut in half</h3><p>The orange box is the liner: the flame burns inside it. The steel vessel around it holds the pressure.</p></div></div>
+<div class="stop"><div><h3>The air comes in</h3><p>A 7.5 kW compressor pushes 34.1 grams of air into the inlet pipe every second.</p></div></div>
+<div class="stop"><div><h3>The swirler makes it spin</h3><p>12 curved vanes turn all the air the same way. Inside the swirler the air speeds up to about 100 m/s.</p></div></div>
+<div class="stop"><div><h3>The fuel joins</h3><p>The gas comes through the tube in the middle and leaves it through 56 holes, each half a millimetre wide.</p></div></div>
+<div class="stop"><div><h3>Spark, then flame</h3><p>A spark plug lights the mixture once. After that, hot gas flows back to the swirler and keeps lighting the new mixture.</p></div></div>
+<div class="stop"><div><h3>Cooling air protects the steel</h3><p>200 grams of air per second flow between the liner and the vessel. The liner is at 1211 K, and the vessel stays at 694 K.</p></div></div>
+<div class="stop"><div><h3>The pressure stays under control</h3><p>A screw at the end sets the pressure, up to 8 bar. If it climbs, the valve opens at 8.5 bar. If the valve fails, a safety plate bursts at 9.0 bar.</p></div></div>
+<div class="stop"><div><h3>Light crosses the flame</h3><p>Two pairs of windows face each other. A beam of light will pass through the flame, and a camera will record what it sees.</p></div></div>
+<div class="stop"><div><h3>Your turn: take it apart</h3><p>Drag to turn the rig. Press a part to see what it is.</p><div id="tools" data-x><div id="part" aria-live="polite"></div><div id="names"></div><div><label class="sl2" for="boom"><span class="t2">Take it apart</span></label><input type="range" id="boom" min="0" max="100" value="0"></div><div class="row"><button class="b" id="slice" aria-pressed="false">Cut it in half</button><button class="b" id="tl" aria-label="Turn left">⟲</button><button class="b" id="tr" aria-label="Turn right">⟳</button><button class="b" id="zi" aria-label="Closer">+</button><button class="b" id="zo" aria-label="Further">−</button><button class="b" id="reset">Reset</button></div></div></div></div>
+</div></section>
+
+<section class="band pale" id="flame"><div class="in">
+ <h2>Inside the flame</h2>
+ <p>This is our own flame, simulated with Ansys Fluent on the department’s supercomputer: 3.07 million cells, propane at 2 bar. Choose what to see, then move over the picture or touch it.</p>
+ <div class="seg" id="fields" role="group" aria-label="What to see"><button data-k="T">Temperature</button><button data-k="speed">Gas speed</button><button data-k="w">Backward flow</button><button data-k="fuel">Fuel</button><button data-k="co2">Burnt gas (CO₂)</button><button id="bflow" aria-pressed="true" style="margin-inline-start:auto">Moving flow lines</button></div>
+ <div style="height:44px"></div>
+ <div id="probe" class="fpic" tabindex="0" role="application" aria-label="Flame reader. Use the arrow keys to move the point."><img id="fimg" src="f_T.jpg" alt="Ansys Fluent result on the vertical mid-plane of the rig" width="1800" height="268"><canvas id="flowing"></canvas><div id="mark"></div><span id="pin"></span><span id="tip"></span></div>
+ <p id="read" aria-live="off"></p>
+ <div class="key" style="max-width:420px" data-x><span class="kl"></span><i></i><span class="kh"></span></div>
+ <p id="ftxt" style="margin-top:12px"></p>
+ <div class="x"><img id="ximg" src="x_T_5.jpg" alt="Cross-section of the chamber" width="480" height="480"><div><h3>Walk down the chamber</h3><p>The dashed line shows where this cut is, measured from the swirler exit.</p><div class="seg" id="cuts" role="group" aria-label="Distance from the swirler exit" data-x><button data-d="5">5 mm</button><button data-d="30">30 mm</button><button data-d="70">70 mm</button><button data-d="160">160 mm</button></div><p id="xtxt"></p></div></div>
+ <div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+  <div><b>&gt; 99.99 %</b><p>of the fuel burned at the liner exit</p></div>
+  <div><b>2057.64 K</b><p>gas temperature at the liner exit</p></div>
+  <div><b>52.50 mm</b><p>zone of hot gas flowing back behind the swirler</p></div>
+  <div><b>13.64 kPa</b><p>total-pressure loss, 6.82 % of 2 bar</p></div>
+ </div>
+</div></section>
+
+<section class="band chal" id="challenge"><div class="in"><div id="game" data-x></div></div></section>
+
+<section class="band" id="swirler"><div class="in two mid">
+ <div><figure><img src="swirler.webp" data-zoom="Our swirler, one quarter cut away: vanes (blue), fuel tube (orange)" alt="The swirler with one quarter cut away: blue curved vanes, orange fuel tube, blue arrows for the spinning air and an orange arrow for the hot gas that flows back" width="1400" height="712"><figcaption>One quarter cut away: the vanes (blue), the fuel tube with its holes (orange), and the hot gas that flows back (orange arrow)</figcaption></figure>
+ <div class="duo"><figure><img src="ring.webp" data-zoom="The 12 curved vanes, seen from the inlet" alt="The ring of 12 curved vanes seen from the inlet, with arrows for the air" width="700" height="700"><figcaption>The 12 vanes, seen from the inlet</figcaption></figure>
+ <figure class="white"><img src="swirl.jpg" data-zoom="Ansys Fluent: turning speed of the gas 5 mm after the swirler exit, −25 to 25 m/s" alt="Tangential velocity just downstream of the swirler from the Fluent simulation: the whole section turns one way" width="800" height="800"><div class="key"><span>−25</span><i></i><span>25 m/s</span></div><figcaption>Fluent, 5 mm after the exit: the whole flow turns one way</figcaption></figure></div></div>
+ <div>
+  <h2>A swirler that holds the flame</h2>
+  <p>Our gas swirler, CRV3-P26, is a radial swirler: the air enters from the side, between curved vanes, and all of it leaves spinning the same way.</p>
+  <ul>
+   <li><b>Vanes:</b> one row of 12 curved vanes, 6.65 mm high.</li>
+   <li><b>Swirl number:</b> 0.63 at the outlet. A value of about 0.6 is needed before hot gas flows back through the middle and holds the flame.</li>
+   <li><b>Fuel:</b> LPG along the central tube, out of 56 holes of Ø0.5 mm.</li>
+   <li><b>Mounting:</b> Ø45 g6 spigots and a hex collar lock it in its holders; the four M16 bolts of the inlet flange hold the whole cartridge.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band pale" id="design"><div class="in">
+ <h2>Materials and main dimensions</h2>
+ <div class="two" style="margin-top:28px">
+  <div>
+   <h3>Materials follow the temperature</h3>
+   <div class="scroll"><table>
+    <tr><th>Part</th><th>Material</th><th>Why</th></tr>
+    <tr><td>Liner (4 plates), swirler holders</td><td>Hastelloy C-276</td><td>strength and oxidation resistance near 1211 K</td></tr>
+    <tr><td>Pressure vessel, flanges, exhaust</td><td>Stainless steel 316</td><td>pressure grade near 694 K, weldable</td></tr>
+    <tr><td>Liner windows</td><td>Sapphire, 135 × 35 × 6 mm</td><td>faces the flame</td></tr>
+    <tr><td>Vessel windows</td><td>Fused silica, 60 × 25 × 8 mm</td><td>holds the pressure</td></tr>
+   </table></div>
+  </div>
+  <div>
+   <h3>Main dimensions (mm)</h3>
+   <div class="scroll"><table>
+    <tr><th>Item</th><th class="n">Size</th></tr>
+    <tr><td>Liner gas passage</td><td class="n">60 × 60</td></tr>
+    <tr><td>Liner plates (C-276)</td><td class="n">304.8 long, 9.53 thick</td></tr>
+    <tr><td>Vessel inside / outside</td><td class="n">140 / 178 square</td></tr>
+    <tr><td>Vessel walls (SS316)</td><td class="n">19 thick, 354.8 overall</td></tr>
+    <tr><td>Cooling gap per side</td><td class="n">30.48</td></tr>
+    <tr><td>Exhaust tube</td><td class="n">ID 63.5, wall 3, 300 long</td></tr>
+   </table></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="analysis"><div class="in">
+ <h2>Checked three ways: hand calculations, MATLAB and Ansys</h2>
+ <div class="two">
+  <div>
+   <h3>Operating cases</h3>
+   <div class="scroll"><table>
+    <tr><th>Case</th><th class="n">Air (kg/s)</th><th class="n">Heat release</th></tr>
+    <tr><td>Pressure ratio 5 (H5)</td><td class="n">3.41 × 10⁻²</td><td class="n">99–101 kW</td></tr>
+    <tr><td>Pressure ratio 8 (H8)</td><td class="n">2.45 × 10⁻²</td><td class="n">71–73 kW</td></tr>
+   </table></div>
+   <p style="margin-top:10px">Higher pressure costs air: with a fixed 7.5 kW compressor the flow falls by 28 % from ratio 5 to 8, and with it the fuel the rig can burn.</p>
+  </div>
+  <div>
+   <figure class="white"><img src="matlab.jpg" data-zoom="Our MATLAB wall-temperature calculator, showing the main design" alt="The MATLAB wall-temperature calculator showing the main design result" width="1476" height="774"></figure>
+   <figcaption>Our MATLAB wall-temperature calculator, here on the main design</figcaption>
+   <p style="margin-top:12px">We first solved the cases by hand, on paper. The calculator confirmed 37 of those 40 results and found the errors in the other 3. It solves any chamber pressure from 1.01 to 60 bar, three fuels and any cooling-air flow, and every result closes its energy balance.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">Try it: how much cooling air does the vessel need?</h3>
+ <div class="panel two">
+  <div>
+   <label class="sl" for="flow"><span>Cooling air</span><output id="flowv" for="flow">0.20 kg/s</output></label>
+   <input type="range" id="flow" min="0" max="34" value="14" step="1">
+   <div class="seg" role="group" aria-label="Chamber pressure"><button data-p="0">5 bar</button><button data-p="1">8 bar</button></div>
+   <div class="seg" role="group" aria-label="Fuel"><button data-f="0">Jet fuel</button><button data-f="1">Propane</button><button data-f="2">Methane</button></div>
+   <button id="home" hidden>Back to our design</button>
+  </div>
+  <div>
+   <div class="bars" id="bars">
+    <div><span>T₁ liner hot face</span><span><s></s></span><em></em></div>
+    <div><span>T₂ liner cooled face</span><span><s></s></span><em></em></div>
+    <div><span>T₃ vessel inner face</span><span class="lim"><s class="v"></s></span><em></em></div>
+    <div><span>T₄ vessel outer face</span><span class="lim"><s class="v"></s></span><em></em></div>
+   </div>
+   <p id="verdict" aria-live="polite"></p>
+   <figcaption>Every answer was solved with our MATLAB calculator for the final design geometry. The dashed red line is the 773 K limit of the SS316 vessel.</figcaption>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">Ansys thermal-stress analysis</h3>
+ <div class="two">
+  <figure class="white sq"><img src="liner_stress.jpg" data-zoom="Liner wall cut across: von Mises stress, 0 to 135 MPa" alt="Ansys von Mises stress through the liner wall" width="900" height="900"><div class="key"><span>0</span><i class="b"></i><span>135 MPa</span></div><figcaption>Liner wall cut across: von Mises stress. The hot gas flows through the open centre.</figcaption></figure>
+  <figure class="white sq"><img src="vessel_stress.jpg" data-zoom="Pressure vessel: von Mises stress, 0 to 45 MPa" alt="Ansys von Mises stress of the pressure vessel" width="900" height="850" style="aspect-ratio:1;object-fit:contain"><div class="key"><span>0</span><i class="b"></i><span>45 MPa</span></div><figcaption>Pressure vessel at 0.7 MPa and the design wall temperatures: von Mises stress</figcaption></figure>
+ </div>
+ <div class="trio">
+  <div><b>125.30 MPa</b><p>liner wall stress, below the 150 MPa proof strength of C-276 at 723 K</p></div>
+  <div><b>38.26 MPa</b><p>maximum stress in the vessel, a factor of about 2.7 even on half the SS316 strength</p></div>
+  <div><b>+0.8 %</b><p>between the wall stress we calculated by hand (124.25 MPa) and Ansys; a 3 mm radius removes the peak at the window corners</p></div>
+ </div>
+</div></section>
+
+<section class="band pale" id="built"><div class="in">
+ <h2>Our model and the supercomputer</h2>
+ <div class="built">
+  <figure><div class="ph2" dir="ltr"><img src="model.jpg" data-zoom="Our full-size 3D-printed model, cut in half" alt="The 3D-printed model of the rig: orange liner, green cooling-air frames, blue inlet and exhaust" width="1500" height="797"><span class="pn" style="left:11%;top:88%">Exhaust</span><span class="pn" style="left:29%;top:88%">Cooling air</span><span class="pn" style="left:44%;top:88%">Liner</span><span class="pn" style="left:61%;top:88%">Spark plug</span><span class="pn" style="left:89%;top:88%">Air inlet</span><span class="pn" style="left:38%;top:9%">Pressure vessel</span><span class="pn" style="left:53%;top:29%">Window</span></div><h3>Our full-size 3D-printed model</h3><p>Printed at the real size of the rig and cut in half: orange is the liner, grey is the vessel, green brings the cooling air.</p></figure>
+  <figure><div class="ph2"><img src="hpc.jpg" data-zoom="The department’s supercomputer" alt="Racks of the department’s supercomputer" width="1200" height="1046"></div><h3>The department’s supercomputer</h3><p>Our supervisor, Dr. Mohammad Saleem, repaired it. 480 processes on 10 nodes solved our flame in 50 minutes.</p></figure>
+ </div>
+ <div class="two mid" style="margin-top:34px">
+  <figure class="white"><img src="anatomy.jpg" data-zoom="Our interactive 3D anatomy of the test cell" alt="Interactive 3D anatomy of the test cell with the rig running" width="1500" height="938"></figure>
+  <div>
+   <h3>Walk around the test cell</h3>
+   <p>We also built the whole test cell in 3D. You can run the start-up sequence, watch the live readings, open the windows, and see the valve and the safety plate work. It is a visual aid built from the CAD and the simulation, not a measurement.</p>
+   <button class="big" id="openanat">Open the 3D anatomy</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="safety"><div class="in">
+ <h2>Safe by design</h2>
+ <div class="two">
+  <div>
+   <h3>Layers of protection</h3>
+   <ul>
+    <li>Spring-loaded safety relief valve, D orifice (71 mm²), opens at 8.5 bar absolute.</li>
+    <li>Safety plate (rupture disc) bursts at 9.0 bar absolute, the design pressure, only if the valve fails.</li>
+    <li>About 0.20 kg/s of cooling air in the gap; wall and gas temperatures monitored.</li>
+    <li>Four temperatures and four pressures on a data recorder with their limits.</li>
+    <li>Exhaust and relief outlet piped away from people; viewing by camera.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Operating procedure</h3>
+   <dl class="phase">
+    <dt>Before start</dt><dd>Proof-test the vessel with water at 10.4 bar gauge before the first firing; leak-test with the fuel isolated; check the relief ratings and sensors.</dd>
+    <dt>Start-up</dt><dd>Cooling air first, then combustion air. Set the pressure screw. Fuel and spark only when the mixture reaches the plug.</dd>
+    <dt>Running</dt><dd>Stay at or below 8 bar absolute and below the 773 K limit of the vessel.</dd>
+    <dt>Shutdown</dt><dd>Fuel off first; keep the air on until the walls cool; open the pressure screw.</dd>
+    <dt>Emergency</dt><dd>Fuel off, cooling air on; replace a burst plate and have the valve tested before a restart.</dd>
+   </dl>
+  </div>
+ </div>
+ <h3 style="margin-top:24px">Engineering standards used in the design review</h3>
+ <ul>
+  <li>ASME BPVC Section VIII, Division 1: pressure-vessel construction and the pressure boundary</li>
+  <li>ASME B16.5: pipe flanges and flanged fittings</li>
+  <li>ASME BPVC Section IX: welding procedure and welder qualification</li>
+  <li>ASME BPVC Section V: nondestructive examination of the joints</li>
+  <li>ASME B31.3: air, fuel and exhaust piping</li>
+ </ul>
+</div></section>
+
+<section class="band pale" id="facts"><div class="in">
+ <h2>Project facts</h2>
+ <div class="facts">
+  <div><b>75</b><span>team meetings, 14 July 2025 to 8 December 2026</span></div>
+  <div><b>56</b><span>component lines in our bill of fabrication</span></div>
+  <div><b>SAR 28,031.25</b><span>estimated design fee: 325 hours of engineering work at SAR 75 per hour, plus 15 % contingency</span></div>
+  <div><b>SAR 12,087.19</b><span>catalogue price of the 23 bill lines priced so far; the other 33 await supplier quotations</span></div>
+  <div><b>382</b><span>pages in the final report</span></div>
+ </div>
+ <p style="margin-top:20px">Tools: SolidWorks for the CAD and drawings, MATLAB for the wall-temperature calculator, Ansys Mechanical APDL for the thermal stress and Ansys Fluent for the reacting flow.</p>
+ <h3 style="margin-top:18px">What comes next</h3>
+ <ul>
+  <li>Manufacture, assembly and the proof test of the vessel.</li>
+  <li>Schlieren imaging through the windows to see the density field of the flame (planned).</li>
+  <li>New swirler designs compared in the same chamber.</li>
+ </ul>
+</div></section>
+
+<section class="band" id="team"><div class="in">
+ <h2>The team</h2>
+ <div class="team">
+  <div class="sup"><img src="p_dr.jpg" alt="Dr. Mohammad Saleem" width="360" height="360"><b>Dr. Mohammad Saleem</b><span>Supervisor</span></div>
+  <div><img src="p_mohamed.jpg" alt="Mohamed Alsalaby" width="360" height="360"><b>Mohamed Alsalaby</b><span>Team leader and project manager · MATLAB code</span><a href="https://www.linkedin.com/in/mohamed-alsalaby-236b59358">LinkedIn</a></div>
+  <div><img src="p_muhanad.jpg" alt="Muhanad Alshemamri" width="360" height="360"><b>Muhanad Alshemamri</b><span>Hand calculations · report and research</span><a href="https://www.linkedin.com/in/muhanad-a-alshemamri-79ba573a8">LinkedIn</a></div>
+  <div><img src="p_faisal.jpg" alt="Faisal Alghamdi" width="360" height="360"><b>Faisal Alghamdi</b><span>Hand calculations · report and research</span><a href="https://www.linkedin.com/in/faisal-alghamdi-03580b382">LinkedIn</a></div>
+  <div><img src="p_abdullah.jpg" alt="Abdullah Bagabas" width="360" height="360"><b>Abdullah Bagabas</b><span>CAD and drawings · hand calculations</span><a href="https://www.linkedin.com/in/abdullah-bagabas-cswp-capm%C2%AE-16b269231">LinkedIn</a></div>
+  <div><img src="p_saud.jpg" alt="Saud Alghamdi" width="360" height="360"><b>Saud Alghamdi</b><span>CAD and drawings · report and research</span><a href="https://www.linkedin.com/in/saud-a-alghamdi">LinkedIn</a></div>
+ </div>
+</div></section>
+
+<footer class="band foot"><div class="in"><span>AE 499 Senior Project · Department of Aerospace Engineering · King Abdulaziz University</span><span>December 2026</span></div></footer>
+<dialog id="anat" aria-label="3D anatomy of the test cell"><button id="closeanat">Close</button><iframe title="3D anatomy of the test cell" allow="fullscreen"></iframe></dialog>
+<dialog id="big" aria-label="Enlarged picture"><img alt=""><p></p></dialog>
+<script src="data.js"></script><script src="fields.js"></script><script src="parts.js"></script><script src="ar.js"></script><script src="app.js"></script>
+</body>
+</html>
