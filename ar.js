@@ -297,6 +297,7 @@ window.AR = {
 "Combustion rig with a swirler · AE 499 · King Abdulaziz University": "غرفة احتراق مع سويرلر · AE 499 · جامعة الملك عبدالعزيز",
 "Play again": "العب مرة أخرى",
 "Flame": "اللهب",
+"Swirler holder": "حامل السويرلر",
 "Why a test rig?": "لماذا منصة اختبار؟",
 "1 · The engine": "1 · المحرك",
 "2 · Why?": "2 · لماذا؟",
