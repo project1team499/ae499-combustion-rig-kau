@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Combustion rig with a swirler</title>
+<title>Pressurized Combustion Test Rig · AE 499, KAU</title>
+<meta name="description" content="Design of a Pressurized Combustion Test Rig for Gas Turbine Research and Development. AE 499 senior project, Aerospace Engineering, King Abdulaziz University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -133,13 +134,24 @@ html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:"IBM Ple
 #anat{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#0b1210}#anat iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#closeanat{position:absolute;z-index:2;inset-inline-end:12px;bottom:12px;font-family:inherit;font-weight:600;font-size:17px;line-height:1;min-height:46px;padding:0 20px;border-radius:23px;border:2px solid #fff;background:#c9440a;color:#fff;cursor:pointer}.big{font-family:inherit;font-weight:600;font-size:18px;line-height:1.2;min-height:52px;padding:0 24px;border-radius:10px;border:0;background:#c9440a;color:#fff;cursor:pointer}.big:focus-visible,#closeanat:focus-visible{outline:3px solid #ff9d6b;outline-offset:2px}
 @media(max-width:860px){.brand{padding-inline-end:104px}#lang{top:20px}}@media(max-width:900px){.stop{align-items:flex-end;padding-bottom:22px}.stop>div{width:100%;padding:16px 18px}.stop p{font-size:17.5px}#dots{display:none}#names{margin-inline:-18px;padding-inline:18px}#part{min-height:7em}.built,.x{grid-template-columns:minmax(0,1fr)}.pn{font-size:13px;padding:2px 7px}#game{min-height:520px}.stop:last-child>div{background:#02120dee}}
 @media(max-width:600px){.pn{font-size:11px;padding:1px 5px}.stop:last-child>div>p{display:none}.stop:last-child h3{font-size:24px}#part{min-height:6.4em;font-size:16px}#part p{font-size:16px}#part b{font-size:20px}.x{grid-template-columns:minmax(0,1fr)}.x img{max-width:280px;margin:auto}.fpic img{min-height:150px}}
+.rig .hint{top:auto;bottom:8px}.top h1{font-size:clamp(32px,3.35vw,47px);line-height:1.08;text-wrap:balance}html[lang=ar] .top h1{font-size:clamp(30px,3.3vw,44px)}.fpic{margin-left:56px}.ay span,.axx span{position:absolute;font-size:15px;line-height:1;color:var(--ink);white-space:nowrap}.ay span{right:calc(100% + 11px);transform:translateY(-50%)}.ay span::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:1.5px;background:currentColor}.ay em{position:absolute;right:calc(100% + 36px);top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-style:normal;font-size:15px;line-height:1;color:var(--mute)}
+.axx{position:relative;height:48px;margin-left:56px}.axx span{top:12px;transform:translateX(-50%)}.axx span::before{content:"";position:absolute;left:50%;top:-10px;width:1.5px;height:6px;background:currentColor}.axx em{position:absolute;left:0;right:0;top:32px;text-align:center;font-style:normal;font-size:15px;line-height:1;color:var(--mute)}
+.hpc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:30px;background:linear-gradient(160deg,#0b5a3c,#063a28);color:#fff;border-radius:14px;padding:clamp(18px,3vw,32px)}.hpc h3{margin-bottom:12px;color:#fff}.hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px 24px}.hs b{display:block;font:700 34px/1.1 "Barlow Semi Condensed",Bahnschrift,sans-serif;color:#ffc39b;direction:ltr;unicode-bidi:isolate}html[dir=rtl] .hs b{text-align:right}.hs span{font-size:16.5px;line-height:1.45;display:block;margin-top:3px}
+.nodes{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;direction:ltr}.nodes i{aspect-ratio:1;border-radius:3px;background:#ffffff3d}.nodes i.u{background:#ff8a4a}.hpc p{margin:12px 0 0;font-size:17px}
+@media(max-width:860px){.hpc{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.fpic,.axx{margin-left:40px}.ay span,.axx span{font-size:12px}.ay span{right:calc(100% + 8px)}.ay span::after{right:-7px;width:4px}.ay em{right:calc(100% + 26px);font-size:12px}.axx em{font-size:13px}.hs b{font-size:30px}}
+#why{background:radial-gradient(80% 120% at 70% 40%,#07402f 0,#05301f 45%,#02170f 100%);color:#fff}#why h2,#why h3{color:#fff}.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:clamp(18px,3vw,44px);align-items:center}#wsteps button{color:#fff;border-color:#ffffff59;background:#ffffff14}#wsteps button[aria-pressed=true]{background:#c9440a;border-color:#ff9d6b}.wt{display:none;min-height:11.5em}.wt.on{display:block;animation:wt .5s}@keyframes wt{from{opacity:0;transform:translateY(12px)}}.wt h3{font-size:clamp(28px,3vw,42px);margin:10px 0 8px}.wt p{font-size:20px;margin:0}
+.wst{position:relative;aspect-ratio:1000/593;container-type:inline-size}#eng,#how{position:absolute;inset:0;overflow:hidden;transition:opacity .7s}#eng{-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 4%,#000 96%,#0000);mask-image:linear-gradient(90deg,#0000 0,#000 4%,#000 96%,#0000)}#eng svg{display:block}#how{opacity:0;-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 10%,#000 90%,#0000);mask-image:linear-gradient(90deg,#0000 0,#000 10%,#000 90%,#0000)}#how img{width:100%;height:100%;display:block}
+.wst .tag{direction:ltr;background:#02120dcc;border-radius:1em;padding:.3em .75em .3em 1.5em;margin:-.85em 0 0 -.8em;font-size:clamp(11px,1.9cqw,18px);line-height:1.15;text-shadow:none}.wst .tag::before{left:.5em;top:50%;transform:translateY(-50%);width:.65em;height:.65em;box-shadow:none}#how .tag{opacity:1}
+.wc{position:absolute;left:2%;bottom:1%;display:flex;gap:1.4cqw;opacity:0;transition:opacity .7s}.wc div{background:#02120de0;border:1.5px solid #ffffff38;border-radius:12px;padding:1.2cqw 1.6cqw;text-align:center}.wc svg{display:block;width:clamp(46px,9cqw,92px);margin:auto}.wc span{font-size:clamp(11px,1.9cqw,17px);font-weight:600;line-height:1.2}.wst.how #eng{opacity:0}.wst.how #how,.wst.how .wc{opacity:1}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}.wst{order:-1}.wt{min-height:8.5em}}@media(max-width:600px){#eng .lb text{font-size:36px!important}#eng .lb text:nth-of-type(1),#eng .lb text:nth-of-type(4),#eng .lb path:first-of-type{display:none}.wt{min-height:10.5em}.wt p{font-size:18.5px}#wsteps button{padding-inline:12px;font-size:16px}}
+@media(min-width:900px){.nav a{padding-inline:clamp(7px,.85vw,16px);font-size:clamp(14.5px,1.15vw,17px)}}@media(max-width:600px){#how .tag:nth-of-type(4){display:none}html[lang=ar] .nums b{font-size:23px}}
 </style>
 </head>
 <body>
 <header class="band top"><button id="lang" lang="ar">العربية</button><div class="in">
  <div>
   <div class="brand"><img src="dept_logo.png" alt="Logo of the Department of Aerospace Engineering" width="256" height="256"><small>King Abdulaziz University · Faculty of Engineering · Department of Aerospace Engineering · AE 499 Senior Project · Fall 2026</small></div>
-  <h1>Designing a combustion chamber with a swirler</h1>
+  <h1>Design of a Pressurized Combustion Test Rig for Gas Turbine Research and Development</h1>
   <p>Compressed air enters, our swirler makes it spin, and the fuel burns inside a Hastelloy liner. Windows on both sides let students watch and measure the flame, and the swirler is a cartridge, so the next team can test a new one without touching the chamber.</p>
  </div>
  <div>
@@ -151,8 +163,15 @@ html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:"IBM Ple
 </div></header>
 
 <nav class="nav" aria-label="Sections"><div class="in">
- <a href="#trip">Journey of the air</a><a href="#flame">Inside the flame</a><a href="#challenge">Challenge</a><a href="#swirler">Swirler</a><a href="#analysis">Analysis</a><a href="#built">Model and supercomputer</a><a href="#safety">Safety</a><a href="#facts">Project facts</a><a href="#team">Team</a>
+ <a href="#why">Why</a><a href="#trip">Journey of the air</a><a href="#flame">Inside the flame</a><a href="#challenge">Challenge</a><a href="#swirler">Swirler</a><a href="#analysis">Analysis</a><a href="#built">Model and supercomputer</a><a href="#safety">Safety</a><a href="#facts">Project facts</a><a href="#team">Team</a>
 </div></nav>
+
+<section class="band" id="why"><div class="in"><h2>Why a test rig?</h2><div class="why"><div>
+ <div class="seg" id="wsteps" role="group" aria-label="Why a test rig"><button>1 · The engine</button><button>2 · Why?</button><button>3 · How?</button></div>
+ <div class="wt"><h3>Inside a jet engine</h3><p>The compressor squeezes the air, the fuel burns in the combustor, and the hot gas turns the turbine. Our project is about the combustor.</p></div>
+ <div class="wt"><h3>Why?</h3><p>To develop jet engine combustors, we need a high-pressure test rig where new technologies and ideas can be tried before they go into an engine.</p></div>
+ <div class="wt"><h3>How?</h3><p>A fully instrumented rig with windows: one swirl cup and its liner inside a pressure vessel. We control the pressure, the air flow and the fuel flow.</p></div>
+</div><div class="wst" dir="ltr"><div id="eng" role="img" aria-label="Cut view of a jet engine; the combustor sits between the compressor and the turbine"></div><div id="how"><img src="how.webp" alt="Our rig cut open: the swirl cup and the liner with the flame inside the pressure vessel" width="1600" height="949"><span class="tag" style="left:38.07%;top:45.33%;--c:#8db9ff">Swirl cup</span><span class="tag" style="left:60.00%;top:54.60%;--c:#ffb27d">Combustor liner</span><span class="tag" style="left:65.50%;top:34.00%;--c:#cfdbe3">Pressure vessel</span><span class="tag" style="left:54.00%;top:45.50%;--c:#a9e1ff">Window</span><span class="tag" style="left:36.00%;top:24.50%;--c:#7be8bd">Sensor ports</span></div><div class="wc"><div><svg viewBox="0 0 104 62" aria-hidden="true"><path d="M10 56A42 42 0 0 1 94 56" fill="none" stroke="#ffffff3d" stroke-width="9" stroke-linecap="round"/><path class="ga" d="M10 56A42 42 0 0 1 94 56" fill="none" stroke="#ff8a3d" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/><path class="gn" d="M52 56L52 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>Pressure</span></div><div><svg viewBox="0 0 104 62" aria-hidden="true"><path d="M10 56A42 42 0 0 1 94 56" fill="none" stroke="#ffffff3d" stroke-width="9" stroke-linecap="round"/><path class="ga" d="M10 56A42 42 0 0 1 94 56" fill="none" stroke="#6ea8ff" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/><path class="gn" d="M52 56L52 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>Air flow</span></div><div><svg viewBox="0 0 104 62" aria-hidden="true"><path d="M10 56A42 42 0 0 1 94 56" fill="none" stroke="#ffffff3d" stroke-width="9" stroke-linecap="round"/><path class="ga" d="M10 56A42 42 0 0 1 94 56" fill="none" stroke="#ffc04d" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/><path class="gn" d="M52 56L52 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>Fuel flow</span></div></div></div></div></div></section>
 
 <section class="band"><div class="in nums">
  <div><b>8 bar</b><span>absolute operating pressure; 9 bar design</span></div>
@@ -179,13 +198,14 @@ html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:"IBM Ple
 <section class="band pale" id="flame"><div class="in">
  <h2>Inside the flame</h2>
  <p>This is our own flame, simulated with Ansys Fluent on the department’s supercomputer: 3.07 million cells, propane at 2 bar. Choose what to see, then move over the picture or touch it.</p>
- <div class="seg" id="fields" role="group" aria-label="What to see"><button data-k="T">Temperature</button><button data-k="speed">Gas speed</button><button data-k="w">Backward flow</button><button data-k="fuel">Fuel</button><button data-k="co2">Burnt gas (CO₂)</button><button id="bflow" aria-pressed="true" style="margin-inline-start:auto">Moving flow lines</button></div>
+ <div class="seg" id="fields" role="group" aria-label="What to see"><button data-k="T">Temperature</button><button data-k="speed">Gas speed</button><button data-k="w">Axial velocity</button><button data-k="fuel">Fuel</button><button data-k="co2">Burnt gas (CO₂)</button><button id="bflow" aria-pressed="true" style="margin-inline-start:auto">Moving flow lines</button></div>
  <div style="height:44px"></div>
- <div id="probe" class="fpic" tabindex="0" role="application" aria-label="Flame reader. Use the arrow keys to move the point."><img id="fimg" src="f_T.jpg" alt="Ansys Fluent result on the vertical mid-plane of the rig" width="1800" height="268"><canvas id="flowing"></canvas><div id="mark"></div><span id="pin"></span><span id="tip"></span></div>
+ <div id="probe" class="fpic" tabindex="0" role="application" aria-label="Flame reader. Use the arrow keys to move the point."><img id="fimg" src="f_T.jpg" alt="Ansys Fluent result on the vertical mid-plane of the rig" width="1800" height="268"><canvas id="flowing"></canvas><div id="mark"></div><span id="pin"></span><span id="tip"></span><div class="ay" dir="ltr"><span style="top:3.12%">30</span><span style="top:50.00%">0</span><span style="top:96.88%">−30</span><em>y (mm)</em></div></div>
+ <div class="axx" dir="ltr"><span style="left:9.30%">−150</span><span style="left:20.93%">−100</span><span style="left:32.56%">−50</span><span style="left:44.19%">0</span><span style="left:55.81%">50</span><span style="left:67.44%">100</span><span style="left:79.07%">150</span><span style="left:90.70%">200</span><em>x (mm), from the swirler exit</em></div>
  <p id="read" aria-live="off"></p>
  <div class="key" style="max-width:420px" data-x><span class="kl"></span><i></i><span class="kh"></span></div>
  <p id="ftxt" style="margin-top:12px"></p>
- <div class="x"><img id="ximg" src="x_T_5.jpg" alt="Cross-section of the chamber" width="480" height="480"><div><h3>Walk down the chamber</h3><p>The dashed line shows where this cut is, measured from the swirler exit.</p><div class="seg" id="cuts" role="group" aria-label="Distance from the swirler exit" data-x><button data-d="5">5 mm</button><button data-d="30">30 mm</button><button data-d="70">70 mm</button><button data-d="160">160 mm</button></div><p id="xtxt"></p></div></div>
+ <div class="x"><img id="ximg" src="x_T_5.jpg" alt="Cross-section of the chamber" width="480" height="480"><div><h3>Walk down the chamber</h3><p>The dashed line shows where this cut is, measured from the swirler exit. Every cut is 60 mm wide and 60 mm high.</p><div class="seg" id="cuts" role="group" aria-label="Distance from the swirler exit" data-x><button data-d="5">5 mm</button><button data-d="30">30 mm</button><button data-d="70">70 mm</button><button data-d="160">160 mm</button></div><p id="xtxt"></p></div></div>
  <div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
   <div><b>&gt; 99.99 %</b><p>of the fuel burned at the liner exit</p></div>
   <div><b>2057.64 K</b><p>gas temperature at the liner exit</p></div>
@@ -280,11 +300,11 @@ html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:"IBM Ple
  </div>
  <h3 style="margin-top:28px">Ansys thermal-stress analysis</h3>
  <div class="two">
-  <figure class="white sq"><img src="liner_stress.jpg" data-zoom="Liner wall cut across: von Mises stress, 0 to 135 MPa" alt="Ansys von Mises stress through the liner wall" width="900" height="900"><div class="key"><span>0</span><i class="b"></i><span>135 MPa</span></div><figcaption>Liner wall cut across: von Mises stress. The hot gas flows through the open centre.</figcaption></figure>
+  <figure class="white sq"><img src="liner_stress.jpg" data-zoom="Liner wall cut across: von Mises stress, 0 to 135 MPa" alt="Ansys von Mises stress through the liner wall" width="900" height="900"><div class="key"><span>0</span><i class="b"></i><span>135 MPa</span></div><figcaption>Liner wall cut across: von Mises stress. Hot gas flows through the open centre, cooling air outside.</figcaption></figure>
   <figure class="white sq"><img src="vessel_stress.jpg" data-zoom="Pressure vessel: von Mises stress, 0 to 45 MPa" alt="Ansys von Mises stress of the pressure vessel" width="900" height="850" style="aspect-ratio:1;object-fit:contain"><div class="key"><span>0</span><i class="b"></i><span>45 MPa</span></div><figcaption>Pressure vessel at 0.7 MPa and the design wall temperatures: von Mises stress</figcaption></figure>
  </div>
  <div class="trio">
-  <div><b>125.30 MPa</b><p>liner wall stress, below the 150 MPa proof strength of C-276 at 723 K</p></div>
+  <div><b>125.30 MPa</b><p>stress in the liner wall, all of it from heat: the pressure is nearly the same on both sides. The limit is 150 MPa, the proof strength of C-276 at 723 K.</p></div>
   <div><b>38.26 MPa</b><p>maximum stress in the vessel, a factor of about 2.7 even on half the SS316 strength</p></div>
   <div><b>+0.8 %</b><p>between the wall stress we calculated by hand (124.25 MPa) and Ansys; a 3 mm radius removes the peak at the window corners</p></div>
  </div>
@@ -294,8 +314,15 @@ html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:"IBM Ple
  <h2>Our model and the supercomputer</h2>
  <div class="built">
   <figure><div class="ph2" dir="ltr"><img src="model.jpg" data-zoom="Our full-size 3D-printed model, cut in half" alt="The 3D-printed model of the rig: orange liner, green cooling-air frames, blue inlet and exhaust" width="1500" height="797"><span class="pn" style="left:11%;top:88%">Exhaust</span><span class="pn" style="left:29%;top:88%">Cooling air</span><span class="pn" style="left:44%;top:88%">Liner</span><span class="pn" style="left:61%;top:88%">Spark plug</span><span class="pn" style="left:89%;top:88%">Air inlet</span><span class="pn" style="left:38%;top:9%">Pressure vessel</span><span class="pn" style="left:53%;top:29%">Window</span></div><h3>Our full-size 3D-printed model</h3><p>Printed at the real size of the rig and cut in half: orange is the liner, grey is the vessel, green brings the cooling air.</p></figure>
-  <figure><div class="ph2"><img src="hpc.jpg" data-zoom="The department’s supercomputer" alt="Racks of the department’s supercomputer" width="1200" height="1046"></div><h3>The department’s supercomputer</h3><p>Our supervisor, Dr. Mohammad Saleem, repaired it. 480 processes on 10 nodes solved our flame in 50 minutes.</p></figure>
+  <figure><div class="ph2"><img src="hpc.jpg" data-zoom="The department’s supercomputer" alt="Racks of the department’s supercomputer" width="1200" height="1046"></div><h3>The department’s supercomputer</h3><p>An IBM cluster for parallel computing. Our supervisor, Dr. Mohammad Saleem, repaired it, and our Ansys Fluent flame ran on it.</p></figure>
  </div>
+ <div class="hpc"><div><h3>How strong is it?</h3><div class="hs">
+   <div><b>4,176</b><span>CPU cores in 87 nodes (IBM System x3755 M3, AMD Opteron 6172)</span></div>
+   <div><b>8.35 TB</b><span>memory in total, 96 GB in every node</span></div>
+   <div><b>10</b><span>more nodes with graphics processors (IBM dx360 M3, NVIDIA Tesla M2070)</span></div>
+   <div><b>InfiniBand</b><span>fast network between the nodes (QLogic 12800-180)</span></div>
+   <div><b>DS3512</b><span>IBM storage system with six EXP3512 expansion enclosures</span></div></div></div>
+  <div><div class="nodes" role="img" aria-label="87 squares for the 87 nodes; 10 of them are orange"><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Each square is one node with 48 cores. Our flame used the 10 orange ones: 480 cores, 3.07 million cells, 50 minutes.</p></div></div>
  <div class="two mid" style="margin-top:34px">
   <figure class="white"><img src="anatomy.jpg" data-zoom="Our interactive 3D anatomy of the test cell" alt="Interactive 3D anatomy of the test cell with the rig running" width="1500" height="938"></figure>
   <div>
@@ -346,7 +373,6 @@ html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:"IBM Ple
   <div><b>75</b><span>team meetings, 14 July 2025 to 8 December 2026</span></div>
   <div><b>56</b><span>component lines in our bill of fabrication</span></div>
   <div><b>SAR 28,031.25</b><span>estimated design fee: 325 hours of engineering work at SAR 75 per hour, plus 15 % contingency</span></div>
-  <div><b>SAR 12,087.19</b><span>catalogue price of the 23 bill lines priced so far; the other 33 await supplier quotations</span></div>
   <div><b>382</b><span>pages in the final report</span></div>
  </div>
  <p style="margin-top:20px">Tools: SolidWorks for the CAD and drawings, MATLAB for the wall-temperature calculator, Ansys Mechanical APDL for the thermal stress and Ansys Fluent for the reacting flow.</p>
@@ -373,6 +399,6 @@ html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:"IBM Ple
 <footer class="band foot"><div class="in"><span>AE 499 Senior Project · Department of Aerospace Engineering · King Abdulaziz University</span><span>December 2026</span></div></footer>
 <dialog id="anat" aria-label="3D anatomy of the test cell"><button id="closeanat">Close</button><iframe title="3D anatomy of the test cell" allow="fullscreen"></iframe></dialog>
 <dialog id="big" aria-label="Enlarged picture"><img alt=""><p></p></dialog>
-<script src="data.js"></script><script src="fields.js"></script><script src="parts.js"></script><script src="ar.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="fields.js"></script><script src="parts.js"></script><script src="ar.js"></script><script src="engine.js"></script><script src="app.js"></script>
 </body>
 </html>
