@@ -169,8 +169,6 @@ window.AR = {
 "ASME B31.3: air, fuel and exhaust piping": "ASME B31.3: أنابيب الهواء والوقود والعادم",
 "team meetings, 14 July 2025 to 8 December 2026": "اجتماعًا للفريق، من 14 يوليو 2025 إلى 8 ديسمبر 2026",
 "component lines in our bill of fabrication": "بندًا في قائمة التصنيع",
-"estimated design fee: 325 hours of engineering work at SAR 75 per hour, plus 15 % contingency": "أتعاب التصميم التقديرية: 325 ساعة عمل هندسي بـ 75 ريالًا للساعة، مع 15 % احتياطي",
-"catalogue price of the 23 bill lines priced so far; the other 33 await supplier quotations": "سعر 23 بندًا من القائمة حسب الكتالوج، والبنود الـ 33 الباقية تنتظر عروض الموردين",
 "pages in the final report": "صفحة في التقرير النهائي",
 "Tools: SolidWorks for the CAD and drawings, MATLAB for the wall-temperature calculator, Ansys Mechanical APDL for the thermal stress and Ansys Fluent for the reacting flow.": "الأدوات: SolidWorks للموديل والرسومات، وMATLAB لحاسبة حرارة الجدران، وAnsys Mechanical APDL للإجهاد الحراري، وAnsys Fluent للهب.",
 "What comes next": "الخطوات القادمة",

@@ -79,7 +79,7 @@ th{font-weight:600;color:var(--mute);font-size:16.5px}
 .phase{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 16px;margin:0}
 .phase dt{font-weight:600;padding:10px 0;border-top:1px solid var(--line)}
 .phase dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
-.facts{display:grid;grid-template-columns:.75fr .75fr 1.25fr 1.25fr .75fr;gap:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .facts div{border-top:4px solid var(--org);padding-top:10px}
 .facts b{display:block;white-space:nowrap;font:700 clamp(25px,2.6vw,34px)/1.05 "Barlow Semi Condensed","Bahnschrift",sans-serif}
 .facts span{font-size:16.5px;color:var(--mute)}
@@ -373,7 +373,6 @@ html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:"IBM Ple
  <div class="facts">
   <div><b>75</b><span>team meetings, 14 July 2025 to 8 December 2026</span></div>
   <div><b>56</b><span>component lines in our bill of fabrication</span></div>
-  <div><b>SAR 28,031.25</b><span>estimated design fee: 325 hours of engineering work at SAR 75 per hour, plus 15 % contingency</span></div>
   <div><b>382</b><span>pages in the final report</span></div>
  </div>
  <p style="margin-top:20px">Tools: SolidWorks for the CAD and drawings, MATLAB for the wall-temperature calculator, Ansys Mechanical APDL for the thermal stress and Ansys Fluent for the reacting flow.</p>
